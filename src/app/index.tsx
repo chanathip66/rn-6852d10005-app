@@ -1,98 +1,72 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect } from "react";
+import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function SplashScreen() {
+  useEffect(() => {
+    const t = setTimeout(() => {
+      router.replace("/taxi_fare");
+    }, 2500);
+    return () => clearTimeout(t);
+  }, []);
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
+      <View style={styles.main}>
+        <Image
+          source={require("../../assets/icon/taxi.png")}
+          style={styles.image}
+          resizeMode="contain"
+        />
+        <Text style={styles.title}>Taxi Fare Calculator</Text>
+        <Text style={styles.subtitle}>คำนวณค่าโดยสารแท็กซี่</Text>
+        <ActivityIndicator size="large" color="#F5B400" style={styles.loader} />
+      </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <View style={styles.profileCard}>
+        <Image
+          source={require("../../assets/icon/profile.jpg")}
+          style={styles.profileImg}
+          resizeMode="cover"
+        />
+        <Text style={styles.profileLabel}>พัฒนาโดย</Text>
+        <Text style={styles.profileName}>6852D10005 ชนาธิป จุ้ยเจิม</Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#F4EEF7",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 40,
+    paddingHorizontal: 24,
   },
-  safeArea: {
+  main: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  image: { width: 220, height: 220, marginBottom: 24 },
+  title: { fontSize: 28, fontWeight: "800", color: "#7AC0E2", marginBottom: 8 },
+  subtitle: { fontSize: 20, color: "#7AC0E2", marginBottom: 24 },
+  loader: { marginTop: 16 },
+  profileCard: {
+    alignItems: "center",
+    paddingBottom: 8,
   },
-  title: {
-    textAlign: 'center',
+  profileImg: {
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    marginBottom: 8,
+    backgroundColor: "#eee",
+    borderWidth: 1,
+    borderColor: "#D0D0D0",
   },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  profileLabel: { fontSize: 13, color: "#666", marginTop: 2 },
+  profileName: { fontSize: 13, color: "#222", marginTop: 2 },
 });
